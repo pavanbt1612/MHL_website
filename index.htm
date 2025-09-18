@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MH.T.SHOP</title>
+</head>
+<style>
+    *{
+        margin: 0px;
+        box-sizing: border-box;
+    }
+    body{
+        width: 100%;
+        font-family: Arial, sans-serif;
+        background-color: rgb(234, 170, 92);
+        color: #333;
+    }
+    header{
+        width: 100%;
+        height: 50px;
+        background-color: rgb(45, 45, 48);
+        color: white;
+        font-size: 25px;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-align: center;
+        line-height: 50px;
+        box-shadow: 1px 1px 2px gray;
+        padding-bottom: 10px;
+    }
+    nav{
+        display: flex;
+        justify-content: center;
+        background-color: #333;
+    }
+    nav a{
+        color: white;
+        padding: 14px 20px;
+        text-decoration: none;
+        text-align: center;
+    }
+    nav a:hover{
+        background-color: #ddd;
+        color: black;
+    }
+    .srh{
+        width: 50%;
+        padding: 10px;
+        margin: 10px auto;
+        display: block;
+        border: 2px solid #585454;
+        border-radius: 5px;
+        font-size: 16px;
+        outline: none;
+    }
+    main{
+        padding: 20px;
+        text-align: center;
+    }
+    h1{
+        text-align: center;
+     
+        margin-top: 20px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 50px;
+        color: rgb(0, 0, 0);
+    }
+    p{
+        font-size: 18px;
+        line-height: 1.6;
+        text-shadow:  1px 1px 2px gray;;
+        color: #211c1c;
+        background-color:aliceblue;
+        font-family:"Story Script", sans-serif;
+    }
+    .container{
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        /* height: 50px; */
+    }
+    .flip-card {
+    
+      width: 300px;
+      height: 280px;
+      perspective: 1000px; /* Remove this if you don't want the 3D effect */
+    }
+    
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    }
+    
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position:absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+    }
+
+    .flip-card-front {
+      z-index: 2;
+      transform: rotateY(0deg);
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+
+    }
+    footer{
+        background-color: rgb(228, 194, 153);
+        text-align: center;
+        padding: 10px 0;
+    }
+</style>
+  <link rel="icon"  type="image/png" href="Hot Te.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+    <link href="https://fonts.google.com">
+
+</head>
+<body  >
+    <header>Wellcome to MH.T.SHOP</header>
+    
+    <nav class="navbar">
+        <a href="home.htm">home</a>
+        <a href="#">About items</a>
+        <a href="#">About us</a>
+        <a href="#">contact</a>
+    </nav>
+<form style="background-color: #585454;">
+    <input type="text" class="srh" placeholder="Search Cup of Happiness" >
+</form>
+    <main style="background-image: url('Background.jpg'); background-size: cover; background-position: center; height: 100vh; ">
+        <h1 style="font-family: 'Dancing Script', cursive;">SHREE MAHALAXMI TE STALL</h1>
+        <P style="background-color: rgb(202, 136, 136);">"Brew & Bliss"</P>
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <p>Tea is made from tea leaves. It is lighter than coffee and comes in many types
+                                 like green tea, black tea, and herbal tea. Tea helps in relaxation and is often taken in the evening.</p><br>
+                                 
+                            </div>
+                            <div class="flip-card-back">
+                            <img src="Hot Te.webp" alt="HOT_TEA" style="width:100%" height="150px" usemap="#imagmap">
+                                <h3>Tea</h3>
+                                <p>Price: $2.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="container">
+                <div class="col-sm-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <p>Coffee is made from roasted coffee beans. It gives energy and <br>
+                                    freshness because it has caffeine. <br>Many people drink coffee in the morning to stay active.</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="HOt_cofee.jpeg" alt="HOT_COFFEE" style="width:100%" height="100px" usemap="#imagmap">
+                                <h3>Coffee</h3>
+                                <p>Price: $3.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="container">
+                <div class="col-sm-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <p>Cold drinks are refreshing beverages served chilled. They include sodas, iced teas, and lemonades. <br>
+                                    Cold drinks are perfect for hot days and help you stay cool and hydrated.</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="Cdrink.jpg" alt="COLD_DRINKS" style="width:100%" height="150px" usemap="#imagmap">
+                                <h3>Cold Drinks</h3>
+                                <p>Price: $1.50</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <map name="imagmap">
+  
+  <area shape="default"  alt="drink" href="ship.html"> 
+</map>
+    </main>
+    <footer>
+        
+<footer>
+  <p style="font-size: 20PX; font-family: Georgia, 'Times New Roman', Times, serif; text-align: center; background-color: rgb(228, 194, 153);">Author: MR .PAVAN KUMAR<br>
+  <a href="mailto:.com" STYLE="color: blue; text-decoration: none; text-align: center; background-color: rgb(228, 194, 153);">hege@example.com</a></p>
+</footer>
+    </footer>
+</body>
+</html>

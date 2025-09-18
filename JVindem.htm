@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interactive Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #6e8efb;
+        }
+        
+        h1 {
+            color: #6e8efb;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #a777e3;
+            margin: 25px 0 15px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .demo-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .demo-content {
+            font-size: 1.3rem;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 20px 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #6e8efb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background: #5a7df9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.secondary {
+            background: #a777e3;
+        }
+        
+        button.secondary:hover {
+            background: #9565d3;
+        }
+        
+        button.danger {
+            background: #ff6b6b;
+        }
+        
+        button.danger:hover {
+            background: #ff5252;
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+        }
+        
+        .code-example pre {
+            margin: 0;
+        }
+        
+        .comment {
+            color: #75715e;
+        }
+        
+        .method {
+            color: #f92672;
+        }
+        
+        .property {
+            color: #a6e22e;
+        }
+        
+        .value {
+            color: #ae81ff;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #6e8efb;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript Interactive Demo</h1>
+            <p>See what JavaScript can do by interacting with the examples below</p>
+        </header>
+        
+        <section class="demo-section">
+            <h2>Change HTML Content</h2>
+            <p>JavaScript can change the content of any HTML element:</p>
+            
+            <div class="demo-content">
+                <p id="demo">This is the original content. Click the buttons to change me!</p>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="changeContent()">Change Content</button>
+                <button onclick="addContent()">Add More Content</button>
+                <button onclick="resetContent()" class="secondary">Reset Content</button>
+            </div>
+            
+            <div class="code-example">
+                <pre><code><span class="comment">// JavaScript code for changing content</span>
+<span class="method">function</span> changeContent() {
+    <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"demo"</span>).<span class="property">innerHTML</span> = <span class="value">"Hello JavaScript! Content changed successfully!"</span>;
+}
+
+<span class="method">function</span> addContent() {
+    <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"demo"</span>).<span class="property">innerHTML</span> += <span class="value">"&lt;br&gt;New content added! JavaScript is powerful!"</span>;
+}
+
+<span class="method">function</span> resetContent() {
+    <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"demo"</span>).<span class="property">innerHTML</span> = <span class="value">"This is the original content. Click the buttons to change me!"</span>;
+}</code></pre>
+            </div>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Change HTML Styles</h2>
+            <p>JavaScript can change the style of any HTML element:</p>
+            
+            <div class="demo-content">
+                <p id="style-demo">Watch me change colors, size, and more!</p>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="changeColor()">Change Color</button>
+                <button onclick="changeSize()">Change Size</button>
+                <button onclick="changeFont()">Change Font</button>
+                <button onclick="resetStyle()" class="secondary">Reset Styles</button>
+            </div>
+            
+            <div class="code-example">
+                <pre><code><span class="comment">// JavaScript code for changing styles</span>
+<span class="method">function</span> changeColor() {
+    <span class="method">const</span> demo = <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"style-demo"</span>);
+    demo.<span class="property">style</span>.<span class="property">color</span> = <span class="value">"#ff6b6b"</span>;
+    demo.<span class="property">style</span>.<span class="property">backgroundColor</span> = <span class="value">"#ffecec"</span>;
+}
+
+<span class="method">function</span> changeSize() {
+    <span class="method">const</span> demo = <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"style-demo"</span>);
+    demo.<span class="property">style</span>.<span class="property">fontSize</span> = <span class="value">"2rem"</span>;
+    demo.<span class="property">style</span>.<span class="property">padding</span> = <span class="value">"15px"</span>;
+}
+
+<span class="method">function</span> changeFont() {
+    <span class="method">const</span> demo = <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"style-demo"</span>);
+    demo.<span class="property">style</span>.<span class="property">fontFamily</span> = <span class="value">"'Courier New', monospace"</span>;
+    demo.<span class="property">style</span>.<span class="property">fontWeight</span> = <span class="value">"bold"</span>;
+}</code></pre>
+            </div>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Show/Hide Elements</h2>
+            <p>JavaScript can show or hide HTML elements:</p>
+            
+            <div class="demo-content">
+                <p id="hide-show-demo">I can disappear and reappear with a click!</p>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="hideElement()">Hide Element</button>
+                <button onclick="showElement()">Show Element</button>
+                <button onclick="toggleElement()" class="secondary">Toggle Visibility</button>
+            </div>
+            
+            <div class="code-example">
+                <pre><code><span class="comment">// JavaScript code for showing/hiding elements</span>
+<span class="method">function</span> hideElement() {
+    <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"hide-show-demo"</span>).<span class="property">style</span>.<span class="property">display</span> = <span class="value">"none"</span>;
+}
+
+<span class="method">function</span> showElement() {
+    <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"hide-show-demo"</span>).<span class="property">style</span>.<span class="property">display</span> = <span class="value">"block"</span>;
+}
+
+<span class="method">function</span> toggleElement() {
+    <span class="method">const</span> demo = <span class="method">document</span>.<span class="property">getElementById</span>(<span class="value">"hide-show-demo"</span>);
+    <span class="method">if</span> (demo.<span class="property">style</span>.<span class="property">display</span> === <span class="value">"none"</span>) {
+        demo.<span class="property">style</span>.<span class="property">display</span> = <span class="value">"block"</span>;
+    } <span class="method">else</span> {
+        demo.<span class="property">style</span>.<span class="property">display</span> = <span class="value">"none"</span>;
+    }
+}</code></pre>
+            </div>
+        </section>
+        
+        <footer>
+            <p>JavaScript is a powerful scripting language that can manipulate HTML and CSS, handle events, and create dynamic content.</p>
+            <p>This demo showcases just a few of its capabilities. Try experimenting with these examples!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Functions for content demo
+        function changeContent() {
+            document.getElementById("demo").innerHTML = "Hello JavaScript! Content changed successfully!";
+        }
+        
+        function addContent() {
+            document.getElementById("demo").innerHTML += "<br>New content added! JavaScript is powerful!";
+        }
+        
+        function resetContent() {
+            document.getElementById("demo").innerHTML = "This is the original content. Click the buttons to change me!";
+        }
+        
+        // Functions for style demo
+        function changeColor() {
+            const demo = document.getElementById("style-demo");
+            demo.style.color = "#ff6b6b";
+            demo.style.backgroundColor = "#ffecec";
+            demo.style.border = "2px solid #ff6b6b";
+            demo.style.borderRadius = "8px";
+        }
+        
+        function changeSize() {
+            const demo = document.getElementById("style-demo");
+            demo.style.fontSize = "2rem";
+            demo.style.padding = "15px";
+            demo.style.fontWeight = "bold";
+        }
+        
+        function changeFont() {
+            const demo = document.getElementById("style-demo");
+            demo.style.fontFamily = "'Courier New', monospace";
+            demo.style.letterSpacing = "2px";
+        }
+        
+        function resetStyle() {
+            const demo = document.getElementById("style-demo");
+            demo.style = "";
+            demo.innerHTML = "Watch me change colors, size, and more!";
+        }
+        
+        // Functions for hide/show demo
+        function hideElement() {
+            document.getElementById("hide-show-demo").style.display = "none";
+        }
+        
+        function showElement() {
+            document.getElementById("hide-show-demo").style.display = "block";
+        }
+        
+        function toggleElement() {
+            const demo = document.getElementById("hide-show-demo");
+            if (demo.style.display === "none") {
+                demo.style.display = "block";
+            } else {
+                demo.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
